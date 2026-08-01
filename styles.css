@@ -1,0 +1,181 @@
+:root {
+  --bg: #0e1b38;
+  --card: #1a2b54;
+  --gold: #e9b949;
+  --soft: #b9c7e2;
+  --green: #3fb950;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #060d1d;
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* شريحة ١٦:٩ بتتكبر لتملى الشاشة — شكل ديسكتوب / بروجيكتور */
+#app {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  background: var(--bg);
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+}
+
+.pad { position: absolute; inset: 0; padding: 3cqw; display: flex; flex-direction: column; }
+
+/* ---------- القائمة ---------- */
+.title { font-size: 6cqw; font-weight: 900; color: var(--gold); text-align: center; line-height: 1.1; }
+.sub { font-size: 2.1cqw; color: var(--soft); text-align: center; margin-top: 1cqw; }
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 1cqw;
+  margin-top: 2.5cqw;
+}
+
+.num {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4cqw;
+  font-weight: 900;
+  color: var(--gold);
+  background: var(--card);
+  border: 0.25cqw solid var(--gold);
+  border-radius: 1.6cqw;
+  cursor: pointer;
+  transition: transform .12s ease, background .15s ease;
+  position: relative;
+  user-select: none;
+}
+.num:hover { transform: translateY(-0.5cqw); background: #24396b; }
+
+.num.used {
+  color: #5b6b8c;
+  border-color: #34456e;
+  background: #142545;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.num.used::after {
+  content: "";
+  position: absolute;
+  inset: 14% 8%;
+  border-top: 0.35cqw solid #e05252;
+  transform: rotate(-30deg);
+}
+.num .tick {
+  position: absolute;
+  top: -0.9cqw;
+  inset-inline-start: -0.9cqw;
+  width: 2.4cqw; height: 2.4cqw;
+  border-radius: 999px;
+  background: var(--green);
+  color: #06210c;
+  font-size: 1.4cqw;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+}
+
+/* ---------- الأزرار ---------- */
+.row { display: flex; flex-wrap: wrap; gap: 1.4cqw; justify-content: center; align-items: center; }
+
+.btn {
+  border-radius: 999px;
+  padding: 1.1cqw 3cqw;
+  font-size: 2cqw;
+  font-weight: 800;
+  cursor: pointer;
+  border: 0.22cqw solid transparent;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn-gold { background: var(--gold); color: #0e1b38; }
+.btn-gold:hover { filter: brightness(1.08); }
+.btn-ghost { background: transparent; color: var(--gold); border-color: var(--gold); }
+.btn-ghost:hover { background: rgba(233, 185, 73, .14); }
+.btn-sm { padding: .7cqw 1.8cqw; font-size: 1.5cqw; }
+
+/* ---------- شريحة السؤال ---------- */
+.qhead { display: flex; align-items: center; justify-content: space-between; }
+.badge {
+  width: 6.5cqw; height: 6.5cqw;
+  border-radius: 1.4cqw;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.4cqw; font-weight: 900; color: #0e1b38;
+}
+.cat { font-size: 2.2cqw; font-weight: 900; }
+
+.qtext { font-size: 3.6cqw; font-weight: 900; text-align: center; margin-top: 1.5cqw; line-height: 1.25; }
+
+.media { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; margin: 1.2cqw 0; }
+.media img.art {
+  height: 100%; width: auto; max-width: 78cqw; object-fit: contain;
+  border-radius: 1cqw; border: 0.4cqw solid var(--gold);
+}
+
+.emoji-row { display: flex; gap: 2.5cqw; justify-content: center; align-items: center; }
+.emoji-row img { height: min(22cqh, 14cqw); width: auto; }
+
+.bodybox {
+  border: 0.3cqw solid var(--gold);
+  background: var(--card);
+  border-radius: 1.6cqw;
+  padding: 3cqw 4cqw;
+  font-size: 4cqw;
+  font-weight: 900;
+  color: var(--gold);
+  text-align: center;
+  max-height: 100%;
+  overflow: auto;
+}
+
+.answer {
+  border: 0.3cqw solid var(--green);
+  background: var(--card);
+  border-radius: 1.6cqw;
+  padding: 1.2cqw 3cqw;
+  text-align: center;
+  margin-bottom: 1.2cqw;
+}
+.answer .lbl { font-size: 1.7cqw; font-weight: 900; color: var(--green); }
+.bodybox.multi {
+  font-size: 2.35cqw;
+  text-align: right;
+  line-height: 1.65;
+  padding: 1.8cqw 2.8cqw;
+  max-width: 82cqw;
+}
+.answer .val.long { font-size: 2.9cqw; }
+.answer .val { font-size: 4cqw; font-weight: 900; color: var(--gold); line-height: 1.2; }
+.answer .ex { font-size: 1.9cqw; color: var(--soft); margin-top: .8cqw; }
+
+.hint { text-align: center; font-size: 1.4cqw; color: var(--soft); margin-top: 1.2cqw; }
+
+.fade { animation: fade .22s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(1cqw); } to { opacity: 1; transform: none; } }
+
+.fs {
+  position: absolute;
+  top: 1cqw; inset-inline-end: 1.2cqw;
+  background: transparent; border: 0.15cqw solid rgba(185,199,226,.45);
+  border-radius: 999px; padding: .4cqw 1.4cqw;
+  color: var(--soft); font-family: inherit;
+  font-size: 1.3cqw; cursor: pointer;
+}
+.fs:hover { color: #fff; border-color: #fff; }
